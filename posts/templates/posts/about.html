@@ -1,0 +1,67 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}关于{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-5">
+
+    <!-- 顶部：头像 + 简介 -->
+    <div class="text-center mb-5">
+      <!-- 头像（暂时用占位圆形） -->
+      <div class="mb-3">
+        <span class="rounded-circle d-inline-flex align-items-center justify-content-center bg-secondary text-white"
+              style="width:100px;height:100px;font-size:2.5rem;">
+          👨‍💻
+        </span>
+      </div>
+
+      <h1 class="mb-2">你好，我是博客作者</h1>
+      <p class="text-muted fs-5">
+        一名正在Learning的编程初学者
+      </p>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- 博客说明 -->
+    <div class="fs-5 lh-lg mb-5">
+      <p>
+        这是我第一次尝试从零开始搭建的个人博客。
+        目前并没有追求多复杂的功能，
+        更多是希望通过一个真实项目来学习知识。
+      </p>
+
+      <p>
+        博客主要用来记录我在学习过程中的思考、练习与踩坑经验。
+        通过写下来，我可以更清楚地回顾自己的成长路径，
+        对未来的学习和生活提供一些参考
+      </p>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- 技术栈 -->
+    <div class="mb-5">
+      <h3 class="mb-3">当前学习方向</h3>
+
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-primary">Python</span>
+        <span class="badge bg-success">JavaSE</span>
+        <span class="badge bg-secondary">JavaScript</span>
+        <span class="badge bg-info text-dark">MySQL</span>
+        <span class="badge bg-warning text-dark">Redis</span>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- 结尾 -->
+    <p class="text-muted text-center mb-0">
+      博客仍在不断完善中。
+      希望在记录自己的同时，也能为正在学习编程的你提供一些参考。
+    </p>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+article img {
+    max-width: 100%;
+}
+
+article p {
+    margin-bottom: 1.2rem;
+}

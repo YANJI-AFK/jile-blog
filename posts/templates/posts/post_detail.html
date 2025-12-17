@@ -1,0 +1,54 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="bg-white p-4 rounded shadow-sm">
+
+  <h1 class="mb-3">{{ post.title }}</h1>
+
+  <p class="text-muted">
+      发布时间：{{ post.created_at|date:"Y-m-d H:i" }}
+  </p>
+
+  <hr>
+
+  <!-- 文章正文 -->
+  <div class="fs-5 lh-lg text-dark">
+      {{ post.content|safe }}
+  </div>
+{% if post.image %}
+  <img src="{{ post.image.url }}" class="img-fluid rounded mb-4 shadow-sm">
+{% endif %}
+
+  <!-- 评论区开始 -->
+  <hr>
+
+  <h3 class="mt-5">评论</h3>
+
+  {% for comment in comments %}
+    <div class="border rounded p-3 mb-3 bg-light">
+        <strong>{{ comment.author }}</strong>
+        <span class="text-muted ms-2">
+            {{ comment.created_at|date:"Y-m-d H:i" }}
+        </span>
+        <p class="mb-0 mt-2">{{ comment.content }}</p>
+    </div>
+  {% empty %}
+    <p class="text-muted">暂无评论</p>
+  {% endfor %}
+<!-- 👇 评论表单 -->
+  <h4 class="mt-4">发表评论</h4>
+
+  <form method="post" class="mb-5">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">
+          提交评论
+      </button>
+  </form>
+
+  <!-- 评论区结束 -->
+
+<article class="bg-white p-5 rounded shadow-sm">
+{% endblock %}
